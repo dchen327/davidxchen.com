@@ -29,10 +29,10 @@ export function Navbar() {
           onClick={() => animateScroll.scrollToTop({ duration: 500 })}
         />
         <a
-          className={`navbar-burger ${active && "is-active"}`}
+          className={`navbar-burger ${active ? "is-active" : ""}`}
           role="button"
           aria-label="menu"
-          aria-expanded="false"
+          aria-expanded={active}
           onClick={handleToggle}
         >
           <span aria-hidden="true"></span>
@@ -41,7 +41,7 @@ export function Navbar() {
         </a>
       </div>
       <div
-        className={`navbar-menu has-text-light ${active && "is-active"}`}
+        className={`navbar-menu has-text-light ${active ? "is-active" : ""}`}
         onClick={() => setActive(false)}
       >
         <div className="navbar-end">

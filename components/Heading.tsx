@@ -8,10 +8,10 @@ export default function Heading({
   isLight?: boolean;
 }) {
   return (
-    <Fade>
+    <Fade triggerOnce>
       <h1
         className={`title is-2 has-text-centered ${
-          isLight && "has-text-light"
+          isLight ? "has-text-light" : ""
         }`}
       >
         {text}

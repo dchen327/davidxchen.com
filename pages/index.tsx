@@ -1,7 +1,5 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import Image from "next/image";
-// import "bulma/css/bulma.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import { Navbar } from "../components/Navbar";
 import Splash from "../components/Splash";
@@ -30,7 +28,7 @@ const Home: NextPage = () => {
         />
         <meta
           property="og:image"
-          content="https://raw.githubusercontent.com/dchen327/dchen327.github.io/master/public/images/Tropical-sunset.png"
+          content="https://davidxchen.com/images/Tropical-sunset.png"
         />
       </Head>
       <Navbar />

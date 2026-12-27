@@ -1,7 +1,15 @@
 import Image from "next/image";
-import { Fade } from "react-awesome-reveal";
 import Divider from "./Divider";
 import Heading from "./Heading";
+
+const companies = [
+  { name: "Slingshot", image: "slingshot.png" },
+  { name: "Scout", image: "scout.png" },
+  { name: "RevScale", image: "revscale.svg" },
+  { name: "Google", image: "google.png" },
+  { name: "Stripe", image: "stripe.png" },
+  { name: "Databricks", image: "databricks.png" },
+];
 
 export default function Experience() {
   return (
@@ -10,96 +18,25 @@ export default function Experience() {
       className="section has-text-light"
       style={{ backgroundColor: "#25274D" }}
     >
-      <Heading text="Industry Experience" />
+      <Heading text="Industry Experience" isLight={true} />
       <Divider />
-      <div className="container">
-        <div
-          className="columns mt-2 has-text-centered has-background-white"
-          style={{ borderRadius: "20px 20px 0px 0px" }}
-        >
-          <div
-            className="column mx-3 my-3rev"
-            style={{ position: "relative", minHeight: "150px" }}
-          >
-            <Fade>
-              <Image
-                src="/images/slingshot.png"
-                layout="fill"
-                objectFit="contain"
-                alt="slingshot.png"
-              />
-            </Fade>
-          </div>
-          <div
-            className="column mx-3 my-3rev"
-            style={{ position: "relative", minHeight: "150px" }}
-          >
-            <Fade delay={200}>
-              <Image
-                src="/images/scout.png"
-                layout="fill"
-                objectFit="contain"
-                alt="scout.png"
-              />
-            </Fade>
-          </div>
-          <div
-            className="column mx-3 my-3rev"
-            style={{ position: "relative", minHeight: "150px" }}
-          >
-            <Fade delay={400}>
-              <Image
-                src="/images/revscale.svg"
-                layout="fill"
-                objectFit="contain"
-                alt="revscale.svg"
-              />
-            </Fade>
-          </div>
-        </div>
-        <div
-          className="columns mb-2 has-text-centered has-background-white"
-          style={{ borderRadius: "0px 0px 20px 20px" }}
-        >
-          <div
-            className="column mx-3 my-3"
-            style={{ position: "relative", minHeight: "150px" }}
-          >
-            <Fade delay={600}>
-              <Image
-                src="/images/google.png"
-                layout="fill"
-                objectFit="contain"
-                alt="google.png"
-              />
-            </Fade>
-          </div>
-          <div
-            className="column mx-3 my-3"
-            style={{ position: "relative", minHeight: "150px" }}
-          >
-            <Fade delay={800}>
-              <Image
-                src="/images/stripe.png"
-                layout="fill"
-                objectFit="contain"
-                alt="stripe.png"
-              />
-            </Fade>
-          </div>
-          <div
-            className="column mx-3 my-3"
-            style={{ position: "relative", minHeight: "150px" }}
-          >
-            <Fade delay={1000}>
-              <Image
-                src="/images/databricks.png"
-                layout="fill"
-                objectFit="contain"
-                alt="databricks.png"
-              />
-            </Fade>
-          </div>
+      <div
+        className="container has-background-white p-5"
+        style={{ borderRadius: "20px" }}
+      >
+        <div className="columns is-mobile is-multiline">
+          {companies.map(({ name, image }) => (
+            <div className="column is-half-mobile is-one-third-tablet" key={name}>
+              <div className="m-3" style={{ position: "relative", height: "110px" }}>
+                <Image
+                  src={`/images/${image}`}
+                  layout="fill"
+                  objectFit="contain"
+                  alt={name}
+                />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

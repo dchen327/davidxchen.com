@@ -27,7 +27,7 @@ export default function About() {
               src="/images/david.jpg"
               layout="fill"
               objectFit="contain"
-              alt="david.png"
+              alt="David Chen"
             />
           </div>
           <div className="column is-8 is-size-5 has-text-left">
@@ -39,7 +39,7 @@ export default function About() {
               </p>
               <p>
                 I like building websites with React, and writing fun programs in
-                Python—feel free to check out some my projects below!
+                Python—feel free to check out some of my projects below!
               </p>
               <p>
                 Or glance through some of the{" "}

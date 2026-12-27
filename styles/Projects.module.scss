@@ -1,0 +1,53 @@
+// Bulma inherits box-sizing from <html>, but <details> breaks that inheritance.
+.card,
+.card * {
+  box-sizing: border-box;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e3dfda;
+  border-radius: 10px;
+}
+
+.image {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #eeebe7;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.earlier {
+  margin-top: 2.5rem;
+
+  summary {
+    width: fit-content;
+    margin: 0 auto 1.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

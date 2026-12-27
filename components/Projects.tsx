@@ -1,8 +1,39 @@
-import Project from "../components/Project";
+import Project, { ProjectInfo } from "./Project";
 import Divider from "./Divider";
 import Heading from "./Heading";
+import styles from "../styles/Projects.module.scss";
 
-const projects: any = {
+const projects: Record<string, ProjectInfo> = {
+  MiniGolf: {
+    title: "Mini Golf",
+    image: "mini-golf.png",
+    excerpt:
+      "A hole-in-one puzzle game: picture the shot, take it, and watch it come true. Over 200 holes with cannons, magnets, ice and moving bridges, found by a level generator and shot analyzer running on a custom physics engine.",
+    sourceCode: "https://github.com/dchen327/mini-golf",
+    demo: "https://mini-golf-zen.vercel.app",
+  },
+  MinesweeperZen: {
+    title: "Minesweeper Zen",
+    image: "minesweeper-zen.png",
+    excerpt:
+      "Minesweeper you can always solve by logic, no guessing. A solver checks every board as it's generated, and also powers step-by-step hints and a training mode for learning patterns.",
+    sourceCode: "https://github.com/dchen327/minesweeper-zen",
+    demo: "https://minesweeper-zen.vercel.app",
+  },
+  Math24: {
+    title: "Math 24",
+    image: "math24.png",
+    excerpt:
+      "The classic card game: combine four numbers to make 24. An installable web app with difficulty levels, hints, a tabletop mode for playing with friends, and offline support for flights.",
+    sourceCode: "https://github.com/dchen327/24-game",
+    demo: "https://math24.vercel.app",
+  },
+  Mahjong: {
+    title: "MCR Mahjong",
+    image: "mahjong.png",
+    excerpt:
+      "Chinese Official mahjong against three bots, with an advice panel that suggests throws and hands to aim for, plus a trainer for practicing decisions. The scoring engine is checked against about 129,000 scored hands.",
+  },
   Ruzzle: {
     title: "Ruzzle Solver",
     image: "ruzzle-solver.png",
@@ -21,14 +52,14 @@ const projects: any = {
     title: "Isola Game",
     image: "isola-game.png",
     excerpt:
-      "An easy to learn 2 player turned based game, Isola involves players moving and destroying blocks in an attempt to isolate the opposing player. After learning about the minimax algorithm in Stanford CS221 (Intro to AI), I decided to implement it in a more difficult setting, since Isola requires 2 moves per turn rather than per alternating moves.",
+      "An easy to learn 2 player turn-based game, Isola involves players moving and destroying blocks in an attempt to isolate the opposing player. After learning about the minimax algorithm in Stanford CS221 (Intro to AI), I decided to implement it in a more difficult setting, since Isola requires 2 moves per turn rather than per alternating moves.",
     sourceCode: "https://github.com/dchen327/isola-game",
   },
   Ambient: {
     title: "Ambient Light Color Adjuster",
     image: "ambient-light-color-adjuster.png",
     excerpt:
-      "After purchasing a color changing lightbulb to use a sunrise simulator alarm clock, I decided to have some fun with adjusting ambient light to match a game's dominant color.",
+      "After purchasing a color changing lightbulb to use as a sunrise simulator alarm clock, I decided to have some fun with adjusting ambient light to match a game's dominant color.",
     sourceCode: "https://github.com/dchen327/ambient-light-color-adjuster",
   },
   CartPole: {
@@ -78,16 +109,14 @@ const projects: any = {
     image: "slashgen.png",
     title: "Reddit Username Generator",
     excerpt:
-      "Trained LSTMs and GRUs on 400,000 Reddit usernames for text generation, then integrated into React through TensorFlow.js and Flask and deployed on Heroku.",
+      "Trained LSTMs and GRUs on 400,000 Reddit usernames for text generation, then integrated into React through TensorFlow.js and Flask.",
     sourceCode: "https://github.com/dchen327/reddit-username-generator",
-    demo: "https://reddit-username-generator.herokuapp.com/",
   },
   Backgammon: {
     image: "backgammon.png",
     title: "Backgammon Dashboard",
     excerpt:
       "Developed website for rapid iteration regression testing to create optimal, memorable backgammon strategies based on game state.",
-    demo: "https://backgammon-dashboard.herokuapp.com/",
   },
   EduTools: {
     image: "edutools.png",
@@ -100,7 +129,7 @@ const projects: any = {
     image: "autologin.png",
     title: "AutoLogin",
     excerpt:
-      "A Chrome extension for automatically signing into websites with saved passwords -- saves time clicking and waiting for login buttons, especially on websites with multi-step logins.",
+      "A Chrome extension for automatically signing into websites with saved passwords—saves time clicking and waiting for login buttons, especially on websites with multi-step logins.",
     sourceCode: "https://github.com/dchen327/AutoLogin",
   },
   CitadelDataOpen: {
@@ -113,7 +142,9 @@ const projects: any = {
     image: "wordscapes.png",
     title: "Wordscapes++",
     excerpt:
-      "Progressive web app clone of Wordscapes, a popular word finding game -- additional features and higher difficulty.",
+      "Progressive web app clone of Wordscapes, a popular word finding game—additional features and higher difficulty.",
+    sourceCode: "https://github.com/dchen327/wordscapes",
+    demo: "https://wordscapes.vercel.app",
   },
   "8-Ball Pool Agent": {
     image: "pool_agent.png",
@@ -124,13 +155,20 @@ const projects: any = {
   },
 };
 
-const projectOrder = [
+const featured = [
+  "MiniGolf",
+  "MinesweeperZen",
+  "Math24",
+  "Mahjong",
   "CitadelDataOpen",
   "8-Ball Pool Agent",
   "Wordscapes",
-  "Backgammon",
   "pingmote",
   "Ruzzle",
+];
+
+const earlier = [
+  "Backgammon",
   "RedditUsernameGenerator",
   "Isola",
   "Arduino",
@@ -144,18 +182,32 @@ const projectOrder = [
   "Nonogram",
 ];
 
+function ProjectGrid({ names }: { names: string[] }) {
+  return (
+    <div className={styles.grid}>
+      {names.map((name) => (
+        <Project {...projects[name]} key={name} />
+      ))}
+    </div>
+  );
+}
+
 export default function Projects() {
   return (
     <section
       id="Projects"
       className="section"
-      style={{ backgroundColor: "#F9F7F5", overflowX: "hidden" }}
+      style={{ backgroundColor: "#F9F7F5" }}
     >
       <Heading text="Projects" />
       <Divider />
-      {projectOrder.map((projectName, index) => (
-        <Project {...projects[projectName]} imgSide={index % 2} key={index} />
-      ))}
+      <div className="container">
+        <ProjectGrid names={featured} />
+        <details className={styles.earlier}>
+          <summary>Earlier projects ({earlier.length})</summary>
+          <ProjectGrid names={earlier} />
+        </details>
+      </div>
     </section>
   );
 }

@@ -23,7 +23,7 @@ export default function Splash() {
     >
       <div className="hero-body">
         <div className="container">
-          <Fade>
+          <Fade triggerOnce>
             <h1
               className="title has-text-light mb-2"
               style={{ fontSize: "65px" }}

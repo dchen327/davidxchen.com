@@ -9,7 +9,7 @@ export default function Skills() {
     <section id="Skills" className="section has-background-link-light">
       <Heading text="Skills and Technologies" />
       <Divider />
-      <Fade cascade delay={300} childClassName="my-4">
+      <Fade cascade triggerOnce delay={300} childClassName="my-4">
         <div className="columns is-centered">
           <div className="content is-size-5">
             <ul>
