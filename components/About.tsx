@@ -1,4 +1,5 @@
 import Image from "next/image";
+import david from "../public/images/david.jpg";
 import Divider from "./Divider";
 import Heading from "./Heading";
 import Icon, { IconName } from "./Icon";
@@ -44,7 +45,10 @@ export default function About() {
             }}
           >
             <Image
-              src="/images/david.jpg"
+              src={david}
+              placeholder="blur"
+              loading="eager"
+              decoding="sync"
               fill
               sizes="(max-width: 768px) 80vw, 420px"
               style={{ objectFit: "contain" }}

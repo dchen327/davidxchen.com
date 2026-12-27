@@ -1,14 +1,26 @@
-import type { NextPage } from "next";
+import type { GetStaticProps, NextPage } from "next";
+import { Activity } from "react-activity-calendar";
 import Head from "next/head";
 import { Navbar } from "../components/Navbar";
 import Splash from "../components/Splash";
 import About from "../components/About";
 import { Footer } from "../components/Footer";
 import Projects from "../components/Projects";
+import { getActivity } from "../components/GitHubActivity";
 import Skills from "../components/Skills";
 import Experience from "../components/Experience";
 
-const Home: NextPage = () => {
+interface HomeProps {
+  activity: Activity[] | null;
+}
+
+// Rebuilt in the background once a day to keep the GitHub calendar current
+export const getStaticProps: GetStaticProps<HomeProps> = async () => {
+  const activity = await getActivity();
+  return { props: { activity }, revalidate: activity ? 86400 : 600 };
+};
+
+const Home: NextPage<HomeProps> = ({ activity }) => {
   return (
     <main>
       <Head>
@@ -35,7 +47,7 @@ const Home: NextPage = () => {
       <About />
       <Experience />
       <Projects />
-      <Skills />
+      <Skills activity={activity} />
       <Footer />
     </main>
   );

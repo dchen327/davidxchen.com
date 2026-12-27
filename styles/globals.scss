@@ -33,7 +33,6 @@ section[id] {
 // Shrink the calendar to fit on phones instead of scrolling sideways
 .github-calendar {
   max-width: 100%;
-  min-height: 150px; // room for the calendar before it loads
 
   svg {
     width: 100%;

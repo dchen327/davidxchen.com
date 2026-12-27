@@ -1,9 +1,10 @@
+import { Activity } from "react-activity-calendar";
 import Divider from "./Divider";
 import GitHubActivity from "./GitHubActivity";
 import Heading from "./Heading";
 import Icon from "./Icon";
 
-export default function Skills() {
+export default function Skills({ activity }: { activity: Activity[] | null }) {
   return (
     <section id="Skills" className="section has-background-link-light">
       <Heading text="Skills and Technologies" />
@@ -36,7 +37,7 @@ export default function Skills() {
       </p>
 
       <div className="columns is-centered pt-3 pb-5 my-4">
-        <GitHubActivity />
+        <GitHubActivity data={activity} />
       </div>
     </section>
   );

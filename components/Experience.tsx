@@ -1,14 +1,20 @@
 import Image from "next/image";
+import slingshot from "../public/images/slingshot.png";
+import scout from "../public/images/scout.png";
+import revscale from "../public/images/revscale.svg";
+import google from "../public/images/google.png";
+import stripe from "../public/images/stripe.png";
+import databricks from "../public/images/databricks.png";
 import Divider from "./Divider";
 import Heading from "./Heading";
 
 const companies = [
-  { name: "Slingshot", image: "slingshot.png" },
-  { name: "Scout", image: "scout.png" },
-  { name: "RevScale", image: "revscale.svg" },
-  { name: "Google", image: "google.png" },
-  { name: "Stripe", image: "stripe.png" },
-  { name: "Databricks", image: "databricks.png" },
+  { name: "Slingshot", image: slingshot },
+  { name: "Scout", image: scout },
+  { name: "RevScale", image: revscale },
+  { name: "Google", image: google },
+  { name: "Stripe", image: stripe },
+  { name: "Databricks", image: databricks },
 ];
 
 export default function Experience() {
@@ -29,7 +35,9 @@ export default function Experience() {
             <div className="column is-half-mobile is-one-third-tablet" key={name}>
               <div className="m-3" style={{ position: "relative", height: "110px" }}>
                 <Image
-                  src={`/images/${image}`}
+                  src={image}
+                  loading="eager"
+                  decoding="sync"
                   fill
                   sizes="(max-width: 768px) 50vw, 400px"
                   style={{ objectFit: "contain" }}

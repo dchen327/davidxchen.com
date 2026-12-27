@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { MouseEvent, useEffect, useState } from "react";
+import cube from "../public/images/cube.png";
 import { clearHash, scrollToSection } from "./scrollToSection";
 
 const sections = ["Home", "About", "Experience", "Projects", "Skills"];
@@ -33,7 +34,9 @@ export function Navbar() {
         >
           <Image
             className="p-1 ml-1"
-            src="/images/cube.png"
+            src={cube}
+            loading="eager"
+            decoding="sync"
             width={50}
             height={50}
             alt=""

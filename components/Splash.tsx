@@ -1,4 +1,5 @@
 import Image from "next/image";
+import sunset from "../public/images/Tropical-sunset.png";
 import TypistLoop from "./TypistLoop";
 
 const subtitleWords = [
@@ -16,12 +17,19 @@ export default function Splash() {
     <section
       id="Home"
       className="hero is-fullheight-with-navbar"
-      style={{ height: "100vh" }}
+      style={{
+        height: "100vh",
+        // The sunset's own colors, shown until the image is ready
+        background:
+          "linear-gradient(#31425e, #474a60 20%, #846965 45%, #6b4f58 55%, #907368 80%, #a98780)",
+      }}
     >
       <Image
-        src="/images/Tropical-sunset.png"
+        src={sunset}
         fill
         preload
+        placeholder="blur"
+        decoding="sync"
         // 16:9 image covering the full height, so often wider than the screen
         sizes="max(100vw, 178vh)"
         style={{ objectFit: "cover", objectPosition: "0 0" }}
