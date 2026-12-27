@@ -1,2 +1,53 @@
 $text-strong: inherit;
-@import "~bulma/bulma";
+@import "bulma/bulma";
+
+html {
+  scroll-behavior: smooth;
+}
+
+// Keep section titles clear of the fixed navbar
+section[id] {
+  scroll-margin-top: 30px;
+}
+
+// Plain CSS, so text still shows when JavaScript doesn't load
+.fade-in {
+  animation: fade-in 1s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// Shrink the calendar to fit on phones instead of scrolling sideways
+.github-calendar {
+  max-width: 100%;
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.cursor {
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-in,
+  .cursor {
+    animation: none;
+  }
+}

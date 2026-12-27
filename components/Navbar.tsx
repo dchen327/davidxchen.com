@@ -1,80 +1,57 @@
 import Image from "next/image";
 import { useState } from "react";
-import { animateScroll, scroller } from "react-scroll";
 
-const scrollConfig = {
-  duration: 500,
-  smooth: true,
-  offset: -30,
-};
+const sections = ["Home", "About", "Experience", "Projects", "Skills"];
 
 export function Navbar() {
   // navbar burger
   const [active, setActive] = useState(false);
 
-  const handleToggle = () => {
-    setActive(!active);
-  };
-
   return (
-    <nav id="navbar-main" className="navbar is-fixed-top is-dark is-size-5">
+    <nav
+      id="navbar-main"
+      className="navbar is-fixed-top is-dark is-size-5"
+      aria-label="Main"
+    >
       <div className="navbar-brand">
-        <Image
-          className="p-1 ml-1"
-          src="/images/cube.png"
-          width={50}
-          height={50}
-          alt="Home"
-          style={{ borderRadius: "50%" }}
-          onClick={() => animateScroll.scrollToTop({ duration: 500 })}
-        />
-        <a
+        <a href="#Home" aria-label="Back to top" style={{ display: "flex" }}>
+          <Image
+            className="p-1 ml-1"
+            src="/images/cube.png"
+            width={50}
+            height={50}
+            alt=""
+            style={{ borderRadius: "50%" }}
+          />
+        </a>
+        <button
+          type="button"
           className={`navbar-burger ${active ? "is-active" : ""}`}
-          role="button"
-          aria-label="menu"
+          aria-label="Menu"
           aria-expanded={active}
-          onClick={handleToggle}
+          aria-controls="navbar-menu"
+          onClick={() => setActive(!active)}
         >
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
-        </a>
+        </button>
       </div>
       <div
+        id="navbar-menu"
         className={`navbar-menu has-text-light ${active ? "is-active" : ""}`}
         onClick={() => setActive(false)}
       >
         <div className="navbar-end">
-          <a
-            className="navbar-item px-4 mx-1"
-            onClick={() => animateScroll.scrollToTop({ duration: 500 })}
-          >
-            Home
-          </a>
-          <a
-            className="navbar-item px-4 mx-1"
-            onClick={() => scroller.scrollTo("About", scrollConfig)}
-          >
-            About
-          </a>
-          <a
-            className="navbar-item px-4 mx-1"
-            onClick={() => scroller.scrollTo("Experience", scrollConfig)}
-          >
-            Experience
-          </a>
-          <a
-            className="navbar-item px-4 mx-1"
-            onClick={() => scroller.scrollTo("Projects", scrollConfig)}
-          >
-            Projects
-          </a>
-          <a
-            className="navbar-item px-4 mx-1"
-            onClick={() => scroller.scrollTo("Skills", scrollConfig)}
-          >
-            Skills
-          </a>
+          {sections.map((section) => (
+            <a
+              className="navbar-item px-4 mx-1"
+              href={`#${section}`}
+              key={section}
+            >
+              {section}
+            </a>
+          ))}
           <a
             className="navbar-item px-4 mx-1"
             href="https://www.goodreads.com/user/show/102476193-david"

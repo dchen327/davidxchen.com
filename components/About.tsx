@@ -1,8 +1,27 @@
 import Image from "next/image";
-import Link from "next/link";
 import Divider from "./Divider";
-import { Fade } from "react-awesome-reveal";
 import Heading from "./Heading";
+
+const links = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/dchen327/",
+    color: "is-info",
+    icon: "fab fa-linkedin",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/dchen327",
+    color: "is-black",
+    icon: "fab fa-github",
+  },
+  {
+    label: "Email",
+    href: "mailto:davidc3287@gmail.com",
+    color: "is-danger",
+    icon: "fas fa-envelope",
+  },
+];
 
 export default function About() {
   return (
@@ -25,13 +44,14 @@ export default function About() {
           >
             <Image
               src="/images/david.jpg"
-              layout="fill"
-              objectFit="contain"
+              fill
+              sizes="(max-width: 768px) 80vw, 420px"
+              style={{ objectFit: "contain" }}
               alt="David Chen"
             />
           </div>
           <div className="column is-8 is-size-5 has-text-left">
-            <Fade cascade triggerOnce childClassName="content pt-3 mt-3">
+            <div className="content pt-3 mt-3">
               <p>
                 {
                   "Hi! I'm a computer science and math lover, and love automation and learning about how things work :)"
@@ -43,18 +63,14 @@ export default function About() {
               </p>
               <p>
                 Or glance through some of the{" "}
-                <Link
+                <a
                   href="https://www.goodreads.com/user/show/102476193-david"
-                  passHref
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ color: "#05c880", textDecoration: "underline" }}
                 >
-                  <a
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ color: "#05c880" }}
-                  >
-                    books
-                  </a>
-                </Link>{" "}
+                  books
+                </a>{" "}
                 {"I've read beginning in high school."}
               </p>
               <p>
@@ -62,37 +78,26 @@ export default function About() {
                   "I'm currently a software engineer at Databricks in SF working on the Database Infrastructure team, and graduated from Harvey Mudd College in 2025."
                 }
               </p>
-              <div className="mb-6">
+            </div>
+            <div className="mb-6">
+              {links.map(({ label, href, color, icon }) => (
                 <a
-                  className="button mr-5 is-info"
-                  href="https://www.linkedin.com/in/dchen327/"
-                  target="_blank"
-                  rel="noreferrer"
+                  className={`button mr-5 ${color}`}
+                  href={href}
+                  aria-label={label}
+                  title={label}
+                  key={label}
+                  {...(href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noreferrer",
+                  })}
                 >
                   <span className="icon">
-                    <i className="fab fa-linkedin"></i>
+                    <i className={icon} aria-hidden="true"></i>
                   </span>
                 </a>
-                <a
-                  className="button mr-5 is-black"
-                  href="https://github.com/dchen327"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span className="icon">
-                    <i className="fab fa-github"></i>
-                  </span>
-                </a>
-                <a
-                  className="button mr-5 is-danger"
-                  href="mailto:davidc3287@gmail.com"
-                >
-                  <span className="icon">
-                    <i className="fas fa-envelope"></i>
-                  </span>
-                </a>
-              </div>
-            </Fade>
+              ))}
+            </div>
           </div>
         </div>
       </div>

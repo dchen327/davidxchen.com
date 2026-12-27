@@ -15,8 +15,8 @@ export default function Project(props: ProjectInfo) {
       <div className={styles.image}>
         <Image
           src={`/images/${props.image}`}
-          layout="fill"
-          objectFit="contain"
+          fill
+          style={{ objectFit: "contain" }}
           sizes="(max-width: 768px) 100vw, 420px"
           alt={props.title}
         />
@@ -28,7 +28,7 @@ export default function Project(props: ProjectInfo) {
           <div className={styles.links}>
             {props.demo && (
               <a
-                className="button is-info"
+                className="button is-link"
                 href={props.demo}
                 target="_blank"
                 rel="noreferrer"

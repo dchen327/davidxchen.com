@@ -1,19 +1,19 @@
-import { Fade } from "react-awesome-reveal";
 import TypistLoop from "./TypistLoop";
 
-export default function Splash() {
-  const subtitleWords = [
-    "Software Engineering",
-    "Mathematics",
-    "Web Development",
-    "Databases",
-    "Artificial Intelligence",
-    "Automation",
-    "Data Science",
-  ];
+const subtitleWords = [
+  "Software Engineering",
+  "Mathematics",
+  "Web Development",
+  "Databases",
+  "Artificial Intelligence",
+  "Automation",
+  "Data Science",
+];
 
+export default function Splash() {
   return (
     <section
+      id="Home"
       className="hero is-fullheight-with-navbar"
       style={{
         backgroundImage: `url(/images/Tropical-sunset.png)`,
@@ -23,17 +23,15 @@ export default function Splash() {
     >
       <div className="hero-body">
         <div className="container">
-          <Fade triggerOnce>
-            <h1
-              className="title has-text-light mb-2"
-              style={{ fontSize: "65px" }}
-            >
-              David Chen
-            </h1>
-          </Fade>
-          <h2 className="title has-text-light ml-1 has-text-weight-light">
+          <h1
+            className="title has-text-light mb-2 fade-in"
+            style={{ fontSize: "65px" }}
+          >
+            David Chen
+          </h1>
+          <p className="title has-text-light ml-1 has-text-weight-light">
             <TypistLoop words={subtitleWords} />
-          </h2>
+          </p>
         </div>
       </div>
     </section>

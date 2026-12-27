@@ -30,8 +30,9 @@ export default function Experience() {
               <div className="m-3" style={{ position: "relative", height: "110px" }}>
                 <Image
                   src={`/images/${image}`}
-                  layout="fill"
-                  objectFit="contain"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 400px"
+                  style={{ objectFit: "contain" }}
                   alt={name}
                 />
               </div>

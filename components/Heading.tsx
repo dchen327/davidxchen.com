@@ -1,5 +1,3 @@
-import { Fade } from "react-awesome-reveal";
-
 export default function Heading({
   text,
   isLight = false,
@@ -8,14 +6,12 @@ export default function Heading({
   isLight?: boolean;
 }) {
   return (
-    <Fade triggerOnce>
-      <h1
-        className={`title is-2 has-text-centered ${
-          isLight ? "has-text-light" : ""
-        }`}
-      >
-        {text}
-      </h1>
-    </Fade>
+    <h2
+      className={`title is-2 has-text-centered ${
+        isLight ? "has-text-light" : ""
+      }`}
+    >
+      {text}
+    </h2>
   );
 }
