@@ -1,7 +1,7 @@
-import { GitHubCalendar } from "react-github-calendar";
-import "react-github-calendar/tooltips.css";
 import Divider from "./Divider";
+import GitHubActivity from "./GitHubActivity";
 import Heading from "./Heading";
+import Icon from "./Icon";
 
 export default function Skills() {
   return (
@@ -30,26 +30,13 @@ export default function Skills() {
           target="_blank"
           rel="noreferrer"
         >
-          <span className="icon">
-            <i className="fab fa-github" aria-hidden="true"></i>
-          </span>
+          <Icon name="github" />
           <span>GitHub: @dchen327</span>
         </a>
       </p>
 
       <div className="columns is-centered pt-3 pb-5 my-4">
-        <div className="github-calendar">
-          <GitHubCalendar
-            username="dchen327"
-            colorScheme="light"
-            tooltips={{
-              activity: {
-                text: ({ count, date }) =>
-                  `${count} contribution${count === 1 ? "" : "s"} on ${date}`,
-              },
-            }}
-          />
-        </div>
+        <GitHubActivity />
       </div>
     </section>
   );

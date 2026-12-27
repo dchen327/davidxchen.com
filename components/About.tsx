@@ -1,25 +1,26 @@
 import Image from "next/image";
 import Divider from "./Divider";
 import Heading from "./Heading";
+import Icon, { IconName } from "./Icon";
 
-const links = [
+const links: { label: string; href: string; color: string; icon: IconName }[] = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/dchen327/",
     color: "is-info",
-    icon: "fab fa-linkedin",
+    icon: "linkedin",
   },
   {
     label: "GitHub",
     href: "https://github.com/dchen327",
     color: "is-black",
-    icon: "fab fa-github",
+    icon: "github",
   },
   {
     label: "Email",
     href: "mailto:davidc3287@gmail.com",
     color: "is-danger",
-    icon: "fas fa-envelope",
+    icon: "envelope",
   },
 ];
 
@@ -92,9 +93,7 @@ export default function About() {
                     rel: "noreferrer",
                   })}
                 >
-                  <span className="icon">
-                    <i className={icon} aria-hidden="true"></i>
-                  </span>
+                  <Icon name={icon} />
                 </a>
               ))}
             </div>

@@ -1,6 +1,5 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import "@fortawesome/fontawesome-free/css/all.min.css";
 import { Navbar } from "../components/Navbar";
 import Splash from "../components/Splash";
 import About from "../components/About";

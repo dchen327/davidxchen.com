@@ -1,5 +1,17 @@
 $text-strong: inherit;
-@import "bulma/bulma";
+
+// Only the parts of Bulma this site uses
+@import "bulma/sass/utilities/_all";
+@import "bulma/sass/base/_all";
+@import "bulma/sass/elements/button";
+@import "bulma/sass/elements/container";
+@import "bulma/sass/elements/content";
+@import "bulma/sass/elements/icon";
+@import "bulma/sass/elements/title";
+@import "bulma/sass/components/navbar";
+@import "bulma/sass/grid/columns";
+@import "bulma/sass/helpers/_all";
+@import "bulma/sass/layout/_all";
 
 html {
   scroll-behavior: smooth;
@@ -12,7 +24,7 @@ section[id] {
 
 // Plain CSS, so text still shows when JavaScript doesn't load
 .fade-in {
-  animation: fade-in 1s ease-out both;
+  animation: fade-in 0.6s ease-out both;
 }
 
 @keyframes fade-in {
@@ -24,6 +36,7 @@ section[id] {
 // Shrink the calendar to fit on phones instead of scrolling sideways
 .github-calendar {
   max-width: 100%;
+  min-height: 150px; // room for the calendar before it loads
 
   svg {
     width: 100%;

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import TypistLoop from "./TypistLoop";
 
 const subtitleWords = [
@@ -15,12 +16,17 @@ export default function Splash() {
     <section
       id="Home"
       className="hero is-fullheight-with-navbar"
-      style={{
-        backgroundImage: `url(/images/Tropical-sunset.png)`,
-        height: "100vh",
-        backgroundSize: "cover",
-      }}
+      style={{ height: "100vh" }}
     >
+      <Image
+        src="/images/Tropical-sunset.png"
+        fill
+        preload
+        // 16:9 image covering the full height, so often wider than the screen
+        sizes="max(100vw, 178vh)"
+        style={{ objectFit: "cover", objectPosition: "0 0" }}
+        alt=""
+      />
       <div className="hero-body">
         <div className="container">
           <h1
