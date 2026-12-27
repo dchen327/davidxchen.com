@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { MouseEvent, useState } from "react";
-import { scrollToSection } from "./scrollToSection";
+import { MouseEvent, useEffect, useState } from "react";
+import { clearHash, scrollToSection } from "./scrollToSection";
 
 const sections = ["Home", "About", "Experience", "Projects", "Skills"];
 
@@ -14,6 +14,9 @@ function handleClick(event: MouseEvent, section: string) {
 export function Navbar() {
   // navbar burger
   const [active, setActive] = useState(false);
+
+  // By now Next.js has read the address, so links to a section still work
+  useEffect(clearHash, []);
 
   return (
     <nav

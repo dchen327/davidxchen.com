@@ -16,6 +16,7 @@ $text-strong: inherit;
 // Keep section titles clear of the fixed navbar
 section[id] {
   scroll-margin-top: 30px;
+  outline: none; // focused by the menu, not something to interact with
 }
 
 // Plain CSS, so text still shows when JavaScript doesn't load

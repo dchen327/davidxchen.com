@@ -36,9 +36,21 @@ export function scrollToSection(id: string) {
       frame = requestAnimationFrame(step);
     } else {
       stop();
-      // Updates the address and where keyboard navigation continues from
-      window.location.hash = id;
+      // Keyboard navigation continues from here
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
     }
   };
   frame = requestAnimationFrame(step);
+}
+
+/**
+ * Drops "#Projects" and the like from the address. Left there, a refresh jumps
+ * to that section before the browser returns to where the visitor was.
+ */
+export function clearHash() {
+  if (window.location.hash) {
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, "", pathname + search);
+  }
 }
