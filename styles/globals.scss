@@ -13,10 +13,6 @@ $text-strong: inherit;
 @import "bulma/sass/helpers/_all";
 @import "bulma/sass/layout/_all";
 
-html {
-  scroll-behavior: smooth;
-}
-
 // Keep section titles clear of the fixed navbar
 section[id] {
   scroll-margin-top: 30px;
@@ -51,16 +47,5 @@ section[id] {
 @keyframes blink {
   to {
     visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .fade-in,
-  .cursor {
-    animation: none;
   }
 }

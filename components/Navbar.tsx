@@ -1,7 +1,15 @@
 import Image from "next/image";
-import { useState } from "react";
+import { MouseEvent, useState } from "react";
+import { scrollToSection } from "./scrollToSection";
 
 const sections = ["Home", "About", "Experience", "Projects", "Skills"];
+
+function handleClick(event: MouseEvent, section: string) {
+  // Leave "open in new tab" and similar clicks to the browser
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  scrollToSection(section);
+}
 
 export function Navbar() {
   // navbar burger
@@ -14,7 +22,12 @@ export function Navbar() {
       aria-label="Main"
     >
       <div className="navbar-brand">
-        <a href="#Home" aria-label="Back to top" style={{ display: "flex" }}>
+        <a
+          href="#Home"
+          aria-label="Back to top"
+          style={{ display: "flex" }}
+          onClick={(event) => handleClick(event, "Home")}
+        >
           <Image
             className="p-1 ml-1"
             src="/images/cube.png"
@@ -47,6 +60,7 @@ export function Navbar() {
             <a
               className="navbar-item px-4 mx-1"
               href={`#${section}`}
+              onClick={(event) => handleClick(event, section)}
               key={section}
             >
               {section}
