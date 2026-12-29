@@ -158,7 +158,7 @@ const projects: Record<string, ProjectInfo> = {
     title: "Tractor 双升",
     image: tractorImage,
     excerpt:
-      "The Chinese trick-taking card game for four or five players, against bots or with friends at online tables. Bot games work offline, in English or Mandarin, and the Expert bot runs a neural network from the open-source Shengji-Bot right in the browser.",
+      "The Chinese trick-taking card game for four or five players, against bots or with friends at online tables. Bot games work offline, in English or Mandarin.",
     demo: "https://tractor.dchen327.workers.dev",
   },
   CitadelDataOpen: {
