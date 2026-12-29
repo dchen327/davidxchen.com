@@ -22,6 +22,7 @@ import ruzzleSolverImage from "../public/images/ruzzle-solver.png";
 import sketchfulDemoImage from "../public/images/sketchful_demo.png";
 import slashgenImage from "../public/images/slashgen.png";
 import sunriseAlarmImage from "../public/images/sunrise-alarm.jpg";
+import tractorImage from "../public/images/tractor.png";
 import wordscapesImage from "../public/images/wordscapes.png";
 
 const projects: Record<string, ProjectInfo> = {
@@ -153,6 +154,13 @@ const projects: Record<string, ProjectInfo> = {
       "A Chrome extension for automatically signing into websites with saved passwords—saves time clicking and waiting for login buttons, especially on websites with multi-step logins.",
     sourceCode: "https://github.com/dchen327/AutoLogin",
   },
+  Tractor: {
+    title: "Tractor 双升",
+    image: tractorImage,
+    excerpt:
+      "The Chinese trick-taking card game for four or five players, against bots or with friends at online tables. Bot games work offline, in English or Mandarin, and the Expert bot runs a neural network from the open-source Shengji-Bot right in the browser.",
+    demo: "https://tractor.dchen327.workers.dev",
+  },
   CitadelDataOpen: {
     image: dataOpenLogoImage,
     title: "Citadel Data Open",
@@ -181,14 +189,15 @@ const featured = [
   "MinesweeperZen",
   "Math24",
   "Mahjong",
+  "Tractor",
   "CitadelDataOpen",
   "8-Ball Pool Agent",
   "Wordscapes",
   "pingmote",
-  "Ruzzle",
 ];
 
 const earlier = [
+  "Ruzzle",
   "Backgammon",
   "RedditUsernameGenerator",
   "Isola",
